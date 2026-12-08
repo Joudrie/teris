@@ -52,3 +52,9 @@ A second way to play, from the **Sand** button on the map (src/modes/sandcore.js
 - Controls are the same as the campaign: swipe to move, tap to rotate, flick down to drop, hold a drag down to pour faster. On a keyboard use the arrows, space and Escape.
 - The room is fired clay with a brick-framed well. The side walls are striped in the sand colors to show where a color has to reach.
 - `node tools/browser/sand.mjs [outDir]` plays it in a phone browser (12 checks), and test/sand.test.js covers the rules.
+
+## Trailer
+
+`trailer.mp4` at the site root (https://joudrie.github.io/teris/trailer.mp4) is a 30-second, 1080×1920 trailer made from the real game. `npm run trailer` rebuilds it, and the code lives in tools/trailer/.
+- **shots.mjs** plays each scripted shot on Playwright's fake clock at exactly 30 fps, with CSS animations pinned to the same clock. The shots are combo, Fire Mode, glass, Hammer, melt, Deep Freeze, burn, win, the map descent, the Sand mode four-step chain, and the end card.
+- **make.mjs** cuts the shots together with a white flash on each cut. It renders the soundtrack offline from the game's own sound.js, music included, timed to every logged sound, then encodes H.264 and AAC.
